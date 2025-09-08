@@ -1,0 +1,34 @@
+import {test} from "@playwright/test"
+test.skip("download file demo",async({page})=>{
+    await page.goto("https://www.lambdatest.com/selenium-playground/generate-file-to-download-demo")
+    await page.type("id=textbox","selva mani from vadalur")
+    await page.click("//button[@id='create']")
+    const download =await Promise.all([
+        page.waitForEvent("download"),
+        page.click("id=link-to-download")
+    ])
+    const fileName=download[0].suggestedFilename()
+    await download[0].saveAs(fileName)
+
+
+})
+
+test("upload files",async({page})=>{
+
+    //method1
+    await page.goto("https://blueimp.github.io/jQuery-File-Upload/")
+    //await page.setInputFiles("input[type='file']",["C:/Users/Selva/Desktop/1754825851428.jpg","C:/Users/Selva/Desktop/ss.jpg"])
+
+    const [uploadFiles]=await Promise.all([
+        page.waitForEvent("filechooser"),
+        page.click("input[type='file']")
+
+    ])
+    const isMultiple = uploadFiles.isMultiple();
+    console.log(isMultiple);
+    uploadFiles.setFiles(
+        ["C:/Users/Selva/Desktop/1754825851428.jpg","C:/Users/Selva/Desktop/ss.jpg"]
+    )
+    
+}
+)
