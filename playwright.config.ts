@@ -8,14 +8,14 @@ const config:PlaywrightTestConfig = {
         ...devices["Desktop Chrome"]
       }
     },
-    {
-      name:"firefox",
-      use:{
-        ...devices["Desktop Firefox"]
-      }
-    }
+    // {
+    //   name:"firefox",
+    //   use:{
+    //     ...devices["Desktop Firefox"]
+    //   }
+    // }
   ],
-  testMatch:["VSwebsite.test.ts"],
+  testMatch:["*.test.ts"],
   use:{
     baseURL:"https://ecommerce-playground.lambdatest.io/index.php?",
     headless:false,

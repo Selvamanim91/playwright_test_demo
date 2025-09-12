@@ -4,6 +4,8 @@ test("Interact with frames", async ({ page }) => {
 
     await page.goto("https://letcode.in/frame");
     const allframes = page.frames();
+    
+
     console.log("No.of frames: " + allframes.length);
 
     const frame = page.frameLocator("#firstFr")

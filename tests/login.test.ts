@@ -2,7 +2,7 @@ import { chromium,test } from "@playwright/test";
 
 test("login test demo",async()=>{
     const browser=await chromium.launch({
-        headless:false
+        //headless:false
     });
 
     const context =await browser.newContext();

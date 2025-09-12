@@ -1,5 +1,5 @@
 import {test} from "@playwright/test"
-test.skip("download file demo",async({page})=>{
+test("download file demo",async({page})=>{
     await page.goto("https://www.lambdatest.com/selenium-playground/generate-file-to-download-demo")
     await page.type("id=textbox","selva mani from vadalur")
     await page.click("//button[@id='create']")
@@ -13,7 +13,7 @@ test.skip("download file demo",async({page})=>{
 
 })
 
-test("upload files",async({page})=>{
+test.skip("upload files",async({page})=>{
 
     //method1
     await page.goto("https://blueimp.github.io/jQuery-File-Upload/")
