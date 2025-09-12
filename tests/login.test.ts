@@ -15,4 +15,5 @@ test("login test demo",async()=>{
     await page.waitForTimeout(5000);
     const page1=await context.newPage();
     await page1.goto("https://www.saucedemo.com/inventory.html")
+    await.close()
 })                     
